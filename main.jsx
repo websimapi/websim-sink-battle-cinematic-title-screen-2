@@ -153,7 +153,13 @@ const App = () => {
   const [strategy, setStrategy] = useState("auto");
   const [customFrames, setCustomFrames] = useState(120);
   const [customConcurrency, setCustomConcurrency] = useState(25);
-  const [stats, setStats] = useState({ totalFrames: 0, chunkCount: 0, framesPerChunk: 0 });
+  const [stats, setStats] = useState(() => {
+    const frames = 95 * 30;
+    const targetChunks = 25;
+    const fpc = Math.ceil(frames / targetChunks);
+    const cc = Math.ceil(frames / fpc);
+    return { totalFrames: frames, chunkCount: cc, framesPerChunk: fpc };
+  });
   const [renderStatus, setRenderStatus] = useState({});
   const [recording, setRecording] = useState(false);
   const playerRef = useRef(null);
@@ -230,30 +236,30 @@ const App = () => {
     /* @__PURE__ */ jsxDEV("header", { style: styles.header, children: [
       /* @__PURE__ */ jsxDEV("h1", { style: styles.h1, children: "\u{1F3AC} Remotion Smart Chunk Manager" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 261,
+        lineNumber: 268,
         columnNumber: 9
       }),
       /* @__PURE__ */ jsxDEV("p", { style: styles.subtitle, children: "Optimized rendering pipeline for WebSim & Lambda" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 262,
+        lineNumber: 269,
         columnNumber: 9
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 260,
+      lineNumber: 267,
       columnNumber: 7
     }),
     /* @__PURE__ */ jsxDEV("div", { style: styles.grid, children: [
       /* @__PURE__ */ jsxDEV("div", { style: styles.card, children: [
         /* @__PURE__ */ jsxDEV("h2", { style: { marginBottom: "20px" }, children: "\u2699\uFE0F Video Configuration" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 268,
+          lineNumber: 275,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV("div", { style: styles.controlGroup, children: [
           /* @__PURE__ */ jsxDEV("label", { style: styles.label, children: "Total Duration (seconds)" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 271,
+            lineNumber: 278,
             columnNumber: 13
           }),
           /* @__PURE__ */ jsxDEV(
@@ -270,19 +276,19 @@ const App = () => {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 272,
+              lineNumber: 279,
               columnNumber: 13
             }
           )
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 270,
+          lineNumber: 277,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV("div", { style: styles.controlGroup, children: [
           /* @__PURE__ */ jsxDEV("label", { style: styles.label, children: "Frame Rate (fps)" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 282,
+            lineNumber: 289,
             columnNumber: 13
           }),
           /* @__PURE__ */ jsxDEV(
@@ -299,19 +305,19 @@ const App = () => {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 283,
+              lineNumber: 290,
               columnNumber: 13
             }
           )
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 281,
+          lineNumber: 288,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV("div", { style: styles.controlGroup, children: [
           /* @__PURE__ */ jsxDEV("label", { style: styles.label, children: "Render Strategy" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 293,
+            lineNumber: 300,
             columnNumber: 13
           }),
           /* @__PURE__ */ jsxDEV(
@@ -323,17 +329,17 @@ const App = () => {
               children: [
                 /* @__PURE__ */ jsxDEV("option", { value: "auto", children: "Auto (Recommended)" }, void 0, false, {
                   fileName: "<stdin>",
-                  lineNumber: 299,
+                  lineNumber: 306,
                   columnNumber: 15
                 }),
                 /* @__PURE__ */ jsxDEV("option", { value: "frames", children: "Custom Frames Per Chunk" }, void 0, false, {
                   fileName: "<stdin>",
-                  lineNumber: 300,
+                  lineNumber: 307,
                   columnNumber: 15
                 }),
                 /* @__PURE__ */ jsxDEV("option", { value: "concurrency", children: "Custom Concurrency" }, void 0, false, {
                   fileName: "<stdin>",
-                  lineNumber: 301,
+                  lineNumber: 308,
                   columnNumber: 15
                 })
               ]
@@ -342,19 +348,19 @@ const App = () => {
             true,
             {
               fileName: "<stdin>",
-              lineNumber: 294,
+              lineNumber: 301,
               columnNumber: 13
             }
           )
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 292,
+          lineNumber: 299,
           columnNumber: 11
         }),
         strategy === "frames" && /* @__PURE__ */ jsxDEV("div", { style: styles.controlGroup, children: [
           /* @__PURE__ */ jsxDEV("label", { style: styles.label, children: "Frames Per Chunk" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 307,
+            lineNumber: 314,
             columnNumber: 15
           }),
           /* @__PURE__ */ jsxDEV(
@@ -369,19 +375,19 @@ const App = () => {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 308,
+              lineNumber: 315,
               columnNumber: 15
             }
           )
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 306,
+          lineNumber: 313,
           columnNumber: 13
         }),
         strategy === "concurrency" && /* @__PURE__ */ jsxDEV("div", { style: styles.controlGroup, children: [
           /* @__PURE__ */ jsxDEV("label", { style: styles.label, children: "Concurrency" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 319,
+            lineNumber: 326,
             columnNumber: 15
           }),
           /* @__PURE__ */ jsxDEV(
@@ -396,13 +402,13 @@ const App = () => {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 320,
+              lineNumber: 327,
               columnNumber: 15
             }
           )
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 318,
+          lineNumber: 325,
           columnNumber: 13
         }),
         /* @__PURE__ */ jsxDEV("div", { style: {
@@ -411,72 +417,72 @@ const App = () => {
           background: stats.chunkCount > 50 ? "rgba(255, 152, 0, 0.2)" : "rgba(76, 175, 80, 0.2)"
         }, children: stats.chunkCount > 50 ? `\u26A0\uFE0F Warning: ${stats.chunkCount} chunks is high. Consider increasing frames per chunk.` : `\u2705 Optimal: ${stats.chunkCount} chunks. Estimated render time: ~${Math.ceil(stats.chunkCount * 4)}s` }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 329,
+          lineNumber: 336,
           columnNumber: 11
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 267,
+        lineNumber: 274,
         columnNumber: 9
       }),
       /* @__PURE__ */ jsxDEV("div", { style: styles.card, children: [
         /* @__PURE__ */ jsxDEV("h2", { style: { marginBottom: "20px" }, children: "\u{1F4CA} Render Statistics" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 343,
+          lineNumber: 350,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV("div", { style: styles.stats, children: [
           /* @__PURE__ */ jsxDEV("div", { style: styles.stat, children: [
             /* @__PURE__ */ jsxDEV("span", { style: styles.statValue, children: stats.totalFrames }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 347,
+              lineNumber: 354,
               columnNumber: 15
             }),
             /* @__PURE__ */ jsxDEV("span", { style: styles.statLabel, children: "Total Frames" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 348,
+              lineNumber: 355,
               columnNumber: 15
             })
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 346,
+            lineNumber: 353,
             columnNumber: 13
           }),
           /* @__PURE__ */ jsxDEV("div", { style: styles.stat, children: [
             /* @__PURE__ */ jsxDEV("span", { style: styles.statValue, children: stats.chunkCount }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 351,
+              lineNumber: 358,
               columnNumber: 15
             }),
             /* @__PURE__ */ jsxDEV("span", { style: styles.statLabel, children: "Chunks" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 352,
+              lineNumber: 359,
               columnNumber: 15
             })
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 350,
+            lineNumber: 357,
             columnNumber: 13
           }),
           /* @__PURE__ */ jsxDEV("div", { style: styles.stat, children: [
             /* @__PURE__ */ jsxDEV("span", { style: styles.statValue, children: stats.framesPerChunk }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 355,
+              lineNumber: 362,
               columnNumber: 15
             }),
             /* @__PURE__ */ jsxDEV("span", { style: styles.statLabel, children: "Frames/Chunk" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 356,
+              lineNumber: 363,
               columnNumber: 15
             })
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 354,
+            lineNumber: 361,
             columnNumber: 13
           })
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 345,
+          lineNumber: 352,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV(
@@ -491,21 +497,21 @@ const App = () => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 360,
+            lineNumber: 367,
             columnNumber: 11
           }
         ),
         /* @__PURE__ */ jsxDEV("p", { style: { marginTop: "10px", fontSize: "12px", opacity: 0.7, textAlign: "center" }, children: "Note: This will play the video and download .webm files for each chunk." }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 368,
+          lineNumber: 375,
           columnNumber: 11
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 342,
+        lineNumber: 349,
         columnNumber: 9
       }),
-      /* @__PURE__ */ jsxDEV("div", { style: styles.playerWrapper, children: /* @__PURE__ */ jsxDEV(
+      /* @__PURE__ */ jsxDEV("div", { style: styles.playerWrapper, children: stats.totalFrames > 0 ? /* @__PURE__ */ jsxDEV(
         Player,
         {
           ref: playerRef,
@@ -527,23 +533,37 @@ const App = () => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 375,
-          columnNumber: 11
+          lineNumber: 383,
+          columnNumber: 13
         }
-      ) }, void 0, false, {
+      ) : /* @__PURE__ */ jsxDEV("div", { style: {
+        width: "100%",
+        maxWidth: "360px",
+        aspectRatio: "9/16",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "rgba(0,0,0,0.5)",
+        borderRadius: "10px",
+        color: "white"
+      }, children: "Invalid Duration" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 374,
+        lineNumber: 400,
+        columnNumber: 14
+      }) }, void 0, false, {
+        fileName: "<stdin>",
+        lineNumber: 381,
         columnNumber: 9
       }),
       /* @__PURE__ */ jsxDEV("div", { style: { ...styles.card, gridColumn: "1 / -1" }, children: [
         /* @__PURE__ */ jsxDEV("h2", { style: { marginBottom: "20px" }, children: "\u{1F4E6} Chunk Visualization" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 395,
+          lineNumber: 412,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV("p", { style: { opacity: 0.8, fontSize: "14px" }, children: "Click a chunk to render/download it individually." }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 396,
+          lineNumber: 413,
           columnNumber: 11
         }),
         /* @__PURE__ */ jsxDEV("div", { style: styles.chunkGrid, children: [
@@ -559,12 +579,12 @@ const App = () => {
               children: [
                 /* @__PURE__ */ jsxDEV("strong", { children: i + 1 }, void 0, false, {
                   fileName: "<stdin>",
-                  lineNumber: 411,
+                  lineNumber: 428,
                   columnNumber: 17
                 }),
                 renderStatus[i] === "complete" && /* @__PURE__ */ jsxDEV("span", { children: "\u2713" }, void 0, false, {
                   fileName: "<stdin>",
-                  lineNumber: 412,
+                  lineNumber: 429,
                   columnNumber: 52
                 })
               ]
@@ -573,7 +593,7 @@ const App = () => {
             true,
             {
               fileName: "<stdin>",
-              lineNumber: 402,
+              lineNumber: 419,
               columnNumber: 15
             }
           )),
@@ -583,42 +603,42 @@ const App = () => {
               stats.chunkCount - 100
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 417,
+              lineNumber: 434,
               columnNumber: 17
             }),
             /* @__PURE__ */ jsxDEV("span", { children: "more" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 418,
+              lineNumber: 435,
               columnNumber: 17
             })
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 416,
+            lineNumber: 433,
             columnNumber: 15
           })
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 400,
+          lineNumber: 417,
           columnNumber: 11
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 394,
+        lineNumber: 411,
         columnNumber: 9
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 265,
+      lineNumber: 272,
       columnNumber: 7
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 259,
+    lineNumber: 266,
     columnNumber: 5
   });
 };
 createRoot(document.getElementById("app")).render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 428,
+  lineNumber: 445,
   columnNumber: 51
 }));
