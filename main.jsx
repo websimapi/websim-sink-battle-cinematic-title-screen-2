@@ -32,7 +32,7 @@ const styles = {
     marginBottom: "30px"
   },
   card: {
-    background: "rgba(255, 255, 255, 0.1)",
+    background: "#000000",
     backdropFilter: "blur(10px)",
     borderRadius: "20px",
     padding: "30px",
@@ -144,7 +144,7 @@ const styles = {
   },
   playerWrapper: {
     gridColumn: "1 / -1",
-    background: "rgba(0, 0, 0, 0.3)",
+    background: "#000000",
     borderRadius: "20px",
     padding: "20px",
     border: "1px solid rgba(255, 255, 255, 0.1)",
